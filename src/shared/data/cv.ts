@@ -294,7 +294,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "opinion-stage",
-    role: "Senior Frontend Engineer / Lead (Contract)",
+    role: "Senior Lead Software Engineer (Contract)",
     company: "Opinion Stage",
     startDate: "Apr 2025",
     endDate: "Present",
