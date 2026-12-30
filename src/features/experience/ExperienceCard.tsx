@@ -45,10 +45,12 @@ export const ExperienceCard = ({ exp }: ExperienceCardProps) => {
                 Part-time
               </span>
             )}
-            <span className="flex items-center gap-1.5 font-mono text-label text-fg-dim">
-              <UsersIcon className="h-3.5 w-3.5" />
-              {exp.teamSize}
-            </span>
+            {exp.teamSize && (
+              <span className="flex items-center gap-1.5 font-mono text-label text-fg-dim">
+                <UsersIcon className="h-3.5 w-3.5" />
+                {exp.teamSize}
+              </span>
+            )}
             {exp.current && (
               <span className="inline-flex items-center gap-1.5 font-mono text-label text-live uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-live" />
@@ -88,7 +90,7 @@ export const ExperienceCard = ({ exp }: ExperienceCardProps) => {
               )}
             </p>
 
-            <ul className="mb-5 list-none space-y-2.5">
+            <ul className="list-none space-y-2.5">
               {exp.description.map((point, i) => (
                 <li key={i} className="flex gap-3 text-body text-fg-muted">
                   {/* An em-rule, not a glyph — sidesteps every font-metric
@@ -102,16 +104,18 @@ export const ExperienceCard = ({ exp }: ExperienceCardProps) => {
               ))}
             </ul>
 
-            <ul className="flex flex-wrap gap-1.5 border-t border-border-soft pt-4">
-              {exp.technologies.map(tech => (
-                <li
-                  key={tech}
-                  className="rounded-chip border border-border bg-surface-2 px-2 py-0.5 font-mono text-code text-fg-dim"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
+            {exp.technologies.length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-border-soft pt-4">
+                {exp.technologies.map(tech => (
+                  <li
+                    key={tech}
+                    className="rounded-chip border border-border bg-surface-2 px-2 py-0.5 font-mono text-code text-fg-dim"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </Card>

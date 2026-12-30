@@ -3,7 +3,7 @@
 Everything below is edited in [src/shared/data/cv.ts](../src/shared/data/cv.ts).
 
 ## Common edits
-- **New role:** insert it in `experiences` where its `endDate` sorts it (newest first; "Present" counts as now). Unique `id`. Only one role has `current: true`; when a new current role starts, give the old one an `endDate` and drop its `current`. `current` drives the "Now" badge, the accent edge and the PDF highlight.
+- **New role:** insert it in `experiences` where its `endDate` sorts it (newest first; "Present" counts as now). Unique `id`. Only one role has `current: true`; when a new current role starts, drop `current` from the old one and give it an `endDate` (keep "Present" if it continues alongside). A confidential role leaves out `teamSize` and has empty `technologies`. `current` drives the "Now" badge, the accent edge and the PDF highlight.
 - **Featured on home:** add `{ id, title }` to `featuredWork` (outcome-first title; the card shows the role's first bullet).
 - **Older roles** after `lastFullExperienceId` collapse into "Earlier work" on the site and one line in the PDF.
 - **Skills:** edit `skillTiers` (and `keySkills` for the highlighted ones). The Skills globe logos are a separate list (`globeIcons` in `features/skills/index.tsx`).

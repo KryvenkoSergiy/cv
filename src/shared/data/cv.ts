@@ -34,7 +34,7 @@ export const personalInfo = {
 
 export const about = [
   `I'm a frontend-first product engineer with ${personalInfo.yearsOfExperience} years of building web products people use every day. I don't just close tickets: I work with founders, product managers and designers to decide what's worth building, build it in React and Next.js, ship it, and check whether it actually helped users and the business.`,
-  `Most recently I led the rebuild of Opinion Stage's core editor, moving a 10-year-old legacy codebase to a modern React architecture, made the whole platform noticeably faster, and added AI features that cut the team's manual work by more than half. Before that I built products for a career platform with 100k+ monthly users, where my hiring charts grew paid subscriptions by 25%, as well as a learning platform, a crypto exchange and a cloud gaming platform.`,
+  `At Opinion Stage I led the rebuild of the core editor, moving a 10-year-old legacy codebase to a modern React architecture, made the whole platform noticeably faster, and added AI features that cut the team's manual work by more than half. Before that I built products for a career platform with 100k+ monthly users, where my hiring charts grew paid subscriptions by 25%, as well as a learning platform, a crypto exchange and a cloud gaming platform.`,
   `I've led teams of 4-8 engineers and I'm comfortable owning a feature end to end, including the backend (Node.js, Supabase) when it needs one. I care about interfaces that are fast, accessible and polished, and about shipping work that moves the numbers.`,
 ];
 
@@ -269,19 +269,35 @@ export interface Experience {
   /** Held alongside another role; tagged "Part-time" next to the dates (not in Earlier work). */
   partTime?: boolean;
   description: string[];
-  teamSize: number;
+  /** Left out when it isn't public; the card then hides it. */
+  teamSize?: number;
+  /** Empty when the stack is confidential. */
   technologies: string[];
   highlight?: string;
 }
 
 export const experiences: Experience[] = [
   {
+    // Under contract: no product name, stack, features or metrics here.
+    id: "happycrown",
+    role: "Senior Product Engineer",
+    company: "HappyCrown",
+    startDate: "Jun 2026",
+    endDate: "Present",
+    current: true,
+    description: [
+      "Take features from idea to release on a consumer-facing product, helping decide what to build and why (details under NDA).",
+      "Use data and user feedback to make the product simpler, faster and more reliable for the people who use it.",
+    ],
+    technologies: [],
+    highlight: "Consumer Product",
+  },
+  {
     id: "opinion-stage",
-    role: "Senior Frontend Engineer / Lead",
+    role: "Senior Frontend Engineer / Lead (Contract)",
     company: "Opinion Stage",
     startDate: "Apr 2025",
     endDate: "Present",
-    current: true,
     description: [
       "Led the widget editor's migration off a 10-year-old jQuery/Rails codebase onto React, rebuilt from the ground up as modular micro-frontends that scale with the product. Features now ship faster, with fewer regressions and a smaller bundle.",
       "Built the design system and rebuilt the whole product UI on it, prioritizing flows by product analytics and user data.",
@@ -314,7 +330,7 @@ export const experiences: Experience[] = [
     description: [
       "Built an AI-powered warehouse inventory system that suggests the optimal place for each product, tracks restocking and turns warehouse data into clear analytics dashboards.",
       "Built an AI content assistant for social media on OpenAI GPT: it spots trends, analyzes the user's current account and turns both into content ideas, recommendations and analytics.",
-      "Ran a full Core Web Vitals and accessibility audit of a client product and fixed every finding: LCP 10s → 1.8s, CLS 0.25 → 0, Lighthouse from the 60s to 95 (performance) and 100 (accessibility).",
+      "Ran a full Core Web Vitals and accessibility audit of a client product and fixed every finding: LCP from 10s to 1.8s, CLS from 0.25 to 0, Lighthouse from the 60s to 95 (performance) and 100 (accessibility).",
     ],
     teamSize: 4,
     technologies: [

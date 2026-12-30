@@ -37,8 +37,10 @@ describe("earlier work", () => {
 
 describe("timeline", () => {
   it("is ordered by end date, newest first", () => {
+    // One shared clock, so two "Present" roles compare as equal.
+    const now = new Date();
     const byEnd = [...experiences].sort(
-      (a, b) => parseCvDate(b.endDate)!.getTime() - parseCvDate(a.endDate)!.getTime(),
+      (a, b) => parseCvDate(b.endDate, now)!.getTime() - parseCvDate(a.endDate, now)!.getTime(),
     );
     expect(experiences.map(e => e.id)).toEqual(byEnd.map(e => e.id));
   });
